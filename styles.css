@@ -1,0 +1,471 @@
+:root {
+  --green-900: #16382d;
+  --green-800: #1d4d3d;
+  --green-700: #25644e;
+  --green-100: #eaf3ee;
+  --cream: #f7f5ef;
+  --white: #ffffff;
+  --text: #1d2a25;
+  --muted: #526159;
+  --border: #d7dfda;
+  --gold: #f1bd63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--green-900);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-800);
+  color: var(--white);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.nav-links a:hover {
+  color: var(--green-800);
+}
+
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 22px;
+  background: var(--green-800);
+  color: var(--white);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--green-900);
+}
+
+.button-small {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(125deg, var(--green-100) 0%, #f7faf8 68%, #edf5f0 100%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.55fr 0.65fr;
+  align-items: center;
+  gap: 72px;
+  padding-block: 72px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--green-700);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+h1 {
+  max-width: 720px;
+  margin-bottom: 20px;
+  font-size: clamp(42px, 6vw, 68px);
+  color: var(--green-900);
+  letter-spacing: -2px;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 4vw, 46px);
+  color: var(--green-900);
+  letter-spacing: -1px;
+}
+
+h3 {
+  font-size: 21px;
+  color: var(--green-900);
+}
+
+.hero-description {
+  max-width: 610px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.hero-card {
+  position: relative;
+  max-width: 280px;
+  margin-left: auto;
+  padding: 34px 28px 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 18px 50px rgba(29, 77, 61, 0.12);
+}
+
+.hero-card-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--green-900);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.hero-card p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.section {
+  padding-block: 88px;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 42px;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.benefit-card {
+  min-height: 240px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.card-number {
+  display: block;
+  margin-bottom: 48px;
+  color: var(--green-700);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.benefit-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.process-section {
+  background: var(--cream);
+}
+
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+
+.process-list li {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-right: 20px;
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--green-700);
+  border-radius: 50%;
+  color: var(--green-900);
+  font-weight: 900;
+}
+
+.process-list h3 {
+  margin: 4px 0 8px;
+}
+
+.process-list p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.registration-section {
+  background: var(--green-800);
+  color: var(--white);
+}
+
+.registration-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.eyebrow-light {
+  color: #bce0cf;
+}
+
+.registration-copy h2 {
+  color: var(--white);
+}
+
+.registration-copy p:last-child {
+  max-width: 460px;
+  color: #dfebe5;
+}
+
+.registration-form {
+  padding: 32px;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--text);
+}
+
+.form-field {
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  border: 1px solid #8e9d95;
+  border-radius: 7px;
+  padding: 11px 12px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-field input {
+  min-height: 46px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.button:focus,
+.nav-links a:focus,
+.brand:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.button-light {
+  width: 100%;
+  background: var(--green-900);
+}
+
+.form-message {
+  min-height: 24px;
+  margin: 12px 0 0;
+  color: var(--green-800);
+  text-align: center;
+  font-weight: 800;
+}
+
+.site-footer {
+  padding-block: 36px;
+  background: #10271f;
+  color: #dce7e1;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand-footer {
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.footer-inner p {
+  margin-bottom: 4px;
+}
+
+.footer-contact {
+  text-align: right;
+}
+
+@media (max-width: 800px) {
+  .container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .header-inner {
+    min-height: 68px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .header-inner .button-small {
+    margin-left: auto;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-block: 56px;
+  }
+
+  .hero-card {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .benefit-grid,
+  .process-list,
+  .registration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-list {
+    gap: 24px;
+  }
+
+  .registration-grid {
+    gap: 36px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+
+  .footer-contact {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand > span:last-child {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .benefit-card {
+    min-height: 0;
+  }
+
+  .card-number {
+    margin-bottom: 28px;
+  }
+
+  .registration-form {
+    padding: 22px 18px;
+  }
+}
