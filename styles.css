@@ -342,26 +342,18 @@ h3 {
   resize: vertical;
 }
 
-.form-field input:focus,
-.form-field textarea:focus,
-.button:focus,
-.nav-links a:focus,
-.brand:focus {
-  outline: 3px solid var(--gold);
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--green-900);
   outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--white);
 }
 
 .button-light {
   width: 100%;
   background: var(--green-900);
-}
-
-.form-message {
-  min-height: 24px;
-  margin: 12px 0 0;
-  color: var(--green-800);
-  text-align: center;
-  font-weight: 800;
 }
 
 .site-footer {
@@ -395,11 +387,19 @@ h3 {
   }
 
   .header-inner {
-    min-height: 68px;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding-block: 12px;
   }
 
   .nav-links {
-    display: none;
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: clamp(12px, 4vw, 28px);
+    margin-left: 0;
+    font-size: 14px;
   }
 
   .header-inner .button-small {
@@ -441,10 +441,6 @@ h3 {
 }
 
 @media (max-width: 480px) {
-  .brand > span:last-child {
-    display: none;
-  }
-
   .header-inner {
     gap: 12px;
   }
